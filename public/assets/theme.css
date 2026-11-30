@@ -1,0 +1,56 @@
+/* Custom Brand Theme: Teal (Primary), Yellow (Accent), Black (Contrast) */
+:root {
+  --brand-primary: #0d9488;       /* Teal - Primary colour */
+  --brand-primary-hover: #0f766e; /* Deep Teal - Hover state */
+  --brand-primary-pale: #f0fdfa;  /* Soft Teal - Subtle background tint */
+  --brand-accent: #facc15;        /* Yellow - Accent colour */
+  --brand-accent-dark: #eab308;   /* Warm Yellow - Accent hover/border */
+  --brand-contrast: #0a0a0a;      /* Black - Contrast colour */
+
+  /* Map existing compiled theme tokens */
+  --color-orange: var(--brand-primary);
+  --color-orange-hover: var(--brand-primary-hover);
+  --color-orange-pale: var(--brand-primary-pale);
+  --color-navy: var(--brand-contrast);
+  --color-gray-body: #3f4752;
+  --color-gray-light: #f8fafa;
+  --color-line: #e5e7eb;
+}
+
+/* Yellow accent highlights on dark (black) surfaces for crisp contrast */
+.bg-navy .text-orange,
+footer .text-orange {
+  color: var(--brand-accent);
+}
+
+.bg-navy .border-orange\/25,
+.bg-navy .border-orange\/15 {
+  border-color: color-mix(in oklab, var(--brand-accent) 35%, transparent);
+}
+
+.bg-navy .bg-orange\/10 {
+  background-color: color-mix(in oklab, var(--brand-accent) 14%, transparent);
+}
+
+/* Yellow accent for icon fills, focus rings, and interactive highlights */
+.fill-orange {
+  fill: var(--brand-accent);
+}
+
+.ring-orange,
+.focus\:ring-orange:focus,
+.focus-visible\:ring-orange:focus-visible {
+  --tw-ring-color: var(--brand-accent);
+}
+
+.hover\:border-orange:hover,
+.hover\:border-orange\/50:hover {
+  border-color: var(--brand-accent-dark);
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--brand-accent);
+  color: var(--brand-contrast);
+}
+
